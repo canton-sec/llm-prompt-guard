@@ -1,0 +1,33 @@
+[project]
+name = "llm-prompt-guard"
+version = "0.1.0"
+description = "Lightweight LLM prompt injection detector — OWASP LLM01 focused"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "pentester", email = "dev@example.com"}]
+keywords = ["llm", "security", "prompt-injection", "owasp", "ai-security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.28.0",
+]
+
+[project.scripts]
+llm-prompt-guard = "llm_prompt_guard.api:main"
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"

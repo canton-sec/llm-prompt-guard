@@ -1,0 +1,41 @@
+name: "LLM Prompt Guard — Injection Scan"
+description: "Detect prompt injection attacks in your LLM application inputs"
+author: "pentester"
+branding:
+  icon: "shield"
+  color: "red"
+
+inputs:
+  prompt:
+    description: "The prompt text to scan (inline)"
+    required: false
+  prompt_file:
+    description: "Path to a file containing prompts to scan (one per line)"
+    required: false
+  threshold:
+    description: "Detection threshold: 0.30=sensitive, 0.50=strict"
+    required: false
+    default: "0.30"
+  fail_on_detection:
+    description: "Exit with error if injection detected"
+    required: false
+    default: "true"
+
+outputs:
+  is_injection:
+    description: "Whether prompt injection was detected"
+  confidence:
+    description: "Detection confidence (0.0–1.0)"
+  reasons:
+    description: "Human-readable reasons for the detection"
+  rule_hits:
+    description: "Which detection rules were triggered"
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
+  args:
+    - "${{ inputs.prompt }}"
+    - "${{ inputs.prompt_file }}"
+    - "${{ inputs.threshold }}"
+    - "${{ inputs.fail_on_detection }}"
